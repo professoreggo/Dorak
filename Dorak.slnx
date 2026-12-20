@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Dorak.Api/Dorak.Api.csproj" />
+    <Project Path="src/Dorak.Application/Dorak.Application.csproj" />
+    <Project Path="src/Dorak.Domain/Dorak.Domain.csproj" />
+    <Project Path="src/Dorak.Infrastructure/Dorak.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Dorak.IntegrationTests/Dorak.IntegrationTests.csproj" />
+  </Folder>
+</Solution>
