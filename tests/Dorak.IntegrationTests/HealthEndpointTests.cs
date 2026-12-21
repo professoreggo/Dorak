@@ -7,11 +7,11 @@ public sealed class HealthEndpointTests(DorakApiFactory factory) : IClassFixture
     [Fact]
     public async Task Health_returns_200_when_database_is_reachable()
     {
-        var client = factory.CreateClient();
+        // Arrange / Act / Assert shape
 
-        var response = await client.GetAsync("/health");
-
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var client = factory.CreateClient();                   // Arrange: an HttpClient wired to the in-memory API 
+        var response = await client.GetAsync("/health");       // Act: send a real HTTP request
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);  // Assert: 200 and healthy
         Assert.Equal("Healthy", await response.Content.ReadAsStringAsync());
     }
 }

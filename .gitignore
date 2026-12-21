@@ -8,6 +8,7 @@ CLAUDE.local.md
 memory/
 MEMORY.md
 *.memory.md
+learning-notes/
 
 # --- Secrets: never commit ---
 .env
