@@ -29,9 +29,14 @@ Layout: `src/Dorak.{Domain,Application,Infrastructure,Api}`, `tests/Dorak.Integr
 cp .env.example .env                 # once; set POSTGRES_PASSWORD
 docker compose up -d                 # local PostgreSQL on :5432
 dotnet user-secrets set "ConnectionStrings:Dorak" \
-  "Host=localhost;Port=5432;Database=dorak;Username=dorak;Password=<same as .env>" \
-  --project src/Dorak.Api            # once
+  "Host=127.0.0.1;Port=5432;Database=dorak;Username=dorak;Password=<same as .env>" \
+  --project src/Dorak.Api            # once; 127.0.0.1, not localhost: on Windows, localhost (::1) can hit a WSL port instead of Docker
+dotnet tool restore                  # once; installs the pinned dotnet-ef (dotnet-tools.json)
 dotnet build
+# Migrations live in src/Dorak.Infrastructure/Persistence/Migrations.
+# Don't pass --no-build right after adding a migration: the old DLL won't contain it.
+dotnet ef migrations add <Name> --project src/Dorak.Infrastructure --startup-project src/Dorak.Api --output-dir Persistence/Migrations
+dotnet ef database update --project src/Dorak.Infrastructure --startup-project src/Dorak.Api
 dotnet test                          # needs Docker running (Testcontainers starts its own Postgres)
 dotnet run --project src/Dorak.Api   # GET http://localhost:5073/health
 ```

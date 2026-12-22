@@ -10,9 +10,6 @@ public sealed class Business
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
 
-        // Guid v7 = timestamp + random. Unguessable (safe in a public URL) but
-        // roughly ordered by creation time, so B-tree index inserts stay at the
-        // "end" of the index instead of scattering like random Guid v4 keys.
         Id = Guid.CreateVersion7();
         Name = name;
         CreatedAt = createdAt;

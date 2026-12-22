@@ -4,8 +4,7 @@ using Npgsql;
 
 namespace Dorak.IntegrationTests;
 
-// Proves the database (not C# code) rejects a duplicate ticket number in a queue.
-public sealed class TicketUniquenessTests(DorakApiFactory factory) : IClassFixture<DorakApiFactory>
+public sealed class DatabaseTicketUniquenessTests(DorakApiFactory factory) : IClassFixture<DorakApiFactory>
 {
     private static readonly DateTimeOffset Now = DateTimeOffset.UtcNow;
 
@@ -18,11 +17,10 @@ public sealed class TicketUniquenessTests(DorakApiFactory factory) : IClassFixtu
 
         // Act: two separate DbContexts, like two separate requests. The first
         // ticket is committed; the second one reuses its number.
-        await using (var first = factory.CreateDbContext())
-        {
-            first.Tickets.Add(new Ticket(queue.Id, number: 1, Now));
-            await first.SaveChangesAsync();
-        }
+
+        await using var first = factory.CreateDbContext();
+        first.Tickets.Add(new Ticket(queue.Id, number: 1, Now));
+        await first.SaveChangesAsync();
 
         await using var second = factory.CreateDbContext();
         second.Tickets.Add(new Ticket(queue.Id, number: 1, Now));

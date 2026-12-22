@@ -17,7 +17,6 @@ public sealed class TicketConfiguration : IEntityTypeConfiguration<Ticket>
             .HasConversion<string>()
             .HasMaxLength(20);
 
-        // Nullable in C# (string?) => nullable column. Contact is optional.
         builder.Property(t => t.CustomerContact).HasMaxLength(200);
 
         builder.HasOne<Queue>()

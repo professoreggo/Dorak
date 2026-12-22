@@ -25,8 +25,10 @@ public sealed class DorakApiFactory : WebApplicationFactory<Program>, IAsyncLife
 
     // A fresh DbContext from its own DI scope, like one HTTP request would get.
     // The caller disposes it; the scope is released along with the context.
-    public DorakDbContext CreateDbContext() =>
-        Services.CreateScope().ServiceProvider.GetRequiredService<DorakDbContext>();
+    public DorakDbContext CreateDbContext() 
+    {
+        return Services.CreateScope().ServiceProvider.GetRequiredService<DorakDbContext>();
+    }
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
